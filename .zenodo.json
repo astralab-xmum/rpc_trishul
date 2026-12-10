@@ -1,0 +1,31 @@
+{
+  "upload_type": "software",
+  "title": "Field modelling of strip read-out glass RPCs for TRISHUL: Elmer, neBEM and ParaPlate in Garfield++ (code)",
+  "creators": [
+    {
+      "name": "Nizam, Mohammad",
+      "affiliation": "Xiamen University Malaysia"
+    }
+  ],
+  "description": "<p>Code for a comparison of three field solvers in Garfield++ for a 2 mm single-gap glass resistive plate chamber (RPC) with strip read-out, developed for radiation detection at the TRISHUL petawatt laser facility. Drift and weighting fields are computed with Elmer (finite elements, Gmsh mesh, ComponentElmer), neBEM (boundary elements, ComponentNeBem3d) and ComponentParallelPlate (analytic layered model, with a correction for the insulating gaps between strips) for six strip layouts. The repository contains the solver set-ups, the mesh-convergence studies, the paired-seed signal simulation, the analysis (field accuracy per region, charge, cluster size, timing with a NINO front-end model, position resolution, bootstrap uncertainties, threshold scan) and the scripts for all figures.</p><p>The field maps and signal events used in the study are archived as a separate dataset. With that dataset the analysis and figures can be rerun without the solvers; see README.md.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "resistive plate chamber",
+    "weighting field",
+    "Garfield++",
+    "Elmer",
+    "neBEM",
+    "finite element method",
+    "boundary element method",
+    "TRISHUL"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://astralab.xmu.edu.my/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}

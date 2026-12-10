@@ -1,0 +1,15 @@
+# Strip layouts shared by the neBEM and the Elmer study. Same active region for every case:
+#     N * width + (N - 1) * gap = 8.8 cm   (outer strip edges at +-4.4 cm, gas edge +-4.5 cm)
+# N must be odd (RPCGeom.hh centres one strip at x = 0). Lines starting with '#' are ignored.
+# Pitch scan at gap ~0.2 cm: V01 V04 V06 V08 V10.   Gap scans at fixed N: V01-V03, V04-V05, V06-V07, V08-V09.
+id,n_strips,width_cm,gap_cm
+V01,3,2.800,0.200
+V02,3,2.600,0.500
+V03,3,2.400,0.800
+V04,5,1.600,0.200
+V05,5,1.440,0.400
+V06,7,1.000,0.300
+V07,7,0.700,0.650
+V08,9,0.800,0.200
+V09,9,0.600,0.425
+V10,11,0.600,0.220

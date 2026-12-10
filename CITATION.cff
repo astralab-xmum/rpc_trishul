@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Field modelling of strip read-out glass RPCs for TRISHUL: Elmer, neBEM and ParaPlate in Garfield++"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/astralab-xmum/rpc_trishul"
+url: "https://astralab.xmu.edu.my/"
+authors:
+  - family-names: Nizam
+    given-names: Mohammad
+    affiliation: Xiamen University Malaysia
+keywords:
+  - resistive plate chamber
+  - weighting field
+  - Garfield++
+  - finite element method
+  - boundary element method
+  - TRISHUL
