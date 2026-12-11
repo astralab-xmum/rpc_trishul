@@ -8,7 +8,7 @@
 # Needs curl, tar and sha256sum. Downloads resume if interrupted; run the script again.
 set -euo pipefail
 
-ZENODO_RECORD=${ZENODO_RECORD:-}          # filled in at release; can be overridden
+ZENODO_RECORD=${ZENODO_RECORD:-25080421}          # filled in at release; can be overridden
 ZENODO_URL=${ZENODO_URL:-https://zenodo.org}
 
 cd "$(dirname "$0")"

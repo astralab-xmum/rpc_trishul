@@ -23,6 +23,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25080421",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
       "identifier": "https://astralab.xmu.edu.my/",
       "relation": "isDocumentedBy",
       "resource_type": "other"

@@ -17,3 +17,7 @@ keywords:
   - finite element method
   - boundary element method
   - TRISHUL
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25080421
+    description: Field maps and signal events
