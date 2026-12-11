@@ -6,7 +6,7 @@ date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/astralab-xmum/rpc_trishul"
 url: "https://astralab.xmu.edu.my/"
-doi: 10.5281/zenodo.25090018
+doi: 10.5281/zenodo.25090017
 authors:
   - family-names: Nizam
     given-names: Mohammad
@@ -20,8 +20,8 @@ keywords:
   - TRISHUL
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25090018
+    value: 10.5281/zenodo.25090017
     description: Archived code
   - type: doi
-    value: 10.5281/zenodo.25080421
+    value: 10.5281/zenodo.25080420
     description: Field maps and signal events

@@ -44,7 +44,7 @@ figures/                 draws every figure of the results
 ```
 
 Field maps and signal events are not stored in git. Either regenerate them with steps 1–6 below, or download the
-archived set from Zenodo (dataset DOI: [10.5281/zenodo.25080421](https://doi.org/10.5281/zenodo.25080421)) and start at step 7:
+archived set from Zenodo (dataset DOI: [10.5281/zenodo.25080420](https://doi.org/10.5281/zenodo.25080420)) and start at step 7:
 
 ```bash
 bash get_data.sh          # analysis inputs, about 0.5 GB to download (1.7 GB unpacked), into data/
@@ -236,7 +236,7 @@ then run steps 7–8.
 
 Please cite the archived versions of the code and the data (see `CITATION.cff`; GitHub shows a "Cite this repository" button).
 
-* Code: DOI [10.5281/zenodo.25090018](https://doi.org/10.5281/zenodo.25090018)
-* Data: DOI [10.5281/zenodo.25080421](https://doi.org/10.5281/zenodo.25080421)
+* Code: DOI [10.5281/zenodo.25090017](https://doi.org/10.5281/zenodo.25090017)
+* Data: DOI [10.5281/zenodo.25080420](https://doi.org/10.5281/zenodo.25080420)
 
 Code: MIT licence. Data: CC BY 4.0.
