@@ -63,6 +63,9 @@ pip install -r requirements.txt
 bash get_data.sh                    # downloads and checks the analysis inputs, unpacks them into data/
 ```
 
+If Zenodo refuses downloads from the command line, the script lists the files to fetch in a browser; put them in
+`downloads/` and run it again.
+
 Then run steps 7 and 8 below. The results (`*.json`) appear next to the analysis scripts and the figures in
 `figures/out/`.
 

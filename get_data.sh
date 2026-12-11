@@ -24,11 +24,31 @@ FILES=(rpc-trishul-analysis-inputs.tar.gz)
 [ "${1:-}" = "--all" ] && FILES+=(rpc-trishul-fieldmaps.tar.gz)
 
 mkdir -p "$DL" "$DATA"
-get() {
-    echo "downloading $1"
-    curl -fL --progress-bar --retry 5 -C - -o "$DL/$1" "$ZENODO_URL/records/$ZENODO_RECORD/files/$1?download=1"
+RECORD_URL="$ZENODO_URL/records/$ZENODO_RECORD"
+manual() {
+    cat >&2 <<EOF
+
+The download from Zenodo was refused or interrupted ($1).
+Download these files in a web browser from $RECORD_URL
+and put them in $DL :
+    SHA256SUMS
+$(printf '    %s\n' "${FILES[@]}")
+Then run this script again; it checks and unpacks files that are already there.
+EOF
+    exit 1
 }
-get SHA256SUMS
+get() {   # $1 = file name; resumes a partial download
+    echo "downloading $1"
+    curl -fL --progress-bar --retry 3 -C - -o "$DL/$1" "$RECORD_URL/files/$1?download=1" || manual "$1"
+}
+
+# checksum list: fetched fresh each time, a copy already in $DL is used if Zenodo cannot be reached
+if curl -fsSL --retry 3 -o "$DL/SHA256SUMS.new" "$RECORD_URL/files/SHA256SUMS?download=1"; then
+    mv "$DL/SHA256SUMS.new" "$DL/SHA256SUMS"
+else
+    rm -f "$DL/SHA256SUMS.new"
+    [ -f "$DL/SHA256SUMS" ] && echo "Zenodo not reachable; using $DL/SHA256SUMS" || manual SHA256SUMS
+fi
 for f in "${FILES[@]}"; do
     if [ -f "$DL/$f" ] && (cd "$DL" && grep " $f\$" SHA256SUMS | sha256sum -c --status); then
         echo "$f already downloaded"
