@@ -37,7 +37,7 @@ End
 import os
 # Linear solver, selectable without editing the file:  ELMER_LIN = cg (default) | bicgstab | gmres | direct
 # ELMER_TOL = relative residual tolerance (default 1e-9: potentials good to ~1e-9, far below the discretisation error)
-# The electrostatic matrix is symmetric positive definite, so CG is the natural choice; ILU2 is more robust than ILU1 for the
+# The electrostatic matrix is symmetric positive definite, so CG is used; ILU2 converges where ILU1 struggles for the
 # very thin (20 um) high-permittivity graphite layer, whose sliver tets and large permittivity jump make the matrix ill-conditioned.
 LIN = os.environ.get('ELMER_LIN', 'cg').lower()
 TOL = os.environ.get('ELMER_TOL', '1.0e-9')

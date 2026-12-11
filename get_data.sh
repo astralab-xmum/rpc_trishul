@@ -47,6 +47,6 @@ done
 
 for f in "${FILES[@]}"; do
     echo "unpacking $f into $DATA"
-    tar -xzf "$DL/$f" -C "$DATA"
+    tar -xzmf "$DL/$f" -C "$DATA"
 done
 echo "done. Run the analysis with:  export RPC_DATA=$DATA   (steps 7-8 of README.md)"

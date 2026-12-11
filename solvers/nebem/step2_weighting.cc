@@ -38,11 +38,9 @@
 // Each strip is solved in its own forked process, so every solve starts
 // from a clean state and its memory is returned to the OS afterwards.
 //
-// Loading (check the exact signature in your Garfield++ version; the
-// weighting loader may not take the trailing "active" column, in which
-// case set kWriteActiveColumn = false below):
-//   cmp.LoadWeightingField(file, "XYZ", true /*potential*/);
-// with its own readout label for each strip.
+// Output per strip: <stem>_XYZ.dat with columns x y z Ewx Ewy Ewz Vw active
+// (active = 1 in the gas). kWriteActiveColumn = false drops the last column,
+// for readers that expect seven columns.
 // ============================================================
 
 #include <sys/wait.h>
@@ -72,7 +70,7 @@
 using namespace Garfield;
 using namespace RPCGeom;
 
-// Set false if your LoadWeightingField() does not accept a flag column.
+// Write the gas flag as an eighth column.
 constexpr bool kWriteActiveColumn = true;
 
 // Probe point used for the per-strip summary and the symmetry check:

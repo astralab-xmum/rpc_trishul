@@ -53,6 +53,21 @@ bash get_data.sh --all    # also every production field map, needed only to reru
 
 ---
 
+## Quick start: reproduce the results from the archived data
+
+Needs only Python 3 (no Garfield++, Elmer or Gmsh), about 2 GB of disk and 20 minutes.
+
+```bash
+git clone https://github.com/astralab-xmum/rpc_trishul.git && cd rpc_trishul
+pip install -r requirements.txt
+bash get_data.sh                    # downloads and checks the analysis inputs, unpacks them into data/
+```
+
+Then run steps 7 and 8 below. The results (`*.json`) appear next to the analysis scripts and the figures in
+`figures/out/`.
+
+---
+
 ## Requirements
 
 * **Garfield++** with ROOT, built with neBEM
@@ -60,14 +75,11 @@ bash get_data.sh --all    # also every production field map, needed only to reru
 * **Python 3** with the packages in `requirements.txt` (`pip install -r requirements.txt`)
 * For the full study: 12 threads and 31 GB RAM were used; neBEM is limited by memory (dense matrix, ≈ 33 B × N²)
 
-Record the versions you use; the study used:
+The study used Elmer 26.2. To record the versions of your installation:
 
-| Package | Version |
-|---|---|
-| Garfield++ | *to be filled in* |
-| ROOT | *to be filled in* |
-| Elmer | *to be filled in* |
-| Gmsh | *to be filled in* |
+```bash
+root-config --version; gmsh --version; ElmerSolver -v | head -3; git -C /path/to/garfieldpp log -1 --format='%h %cd'
+```
 
 ---
 
@@ -79,7 +91,7 @@ All commands start in the repository root unless a `cd` is shown.
 
 ```bash
 export GARFIELD_INSTALL=/path/to/garfieldpp/install        # and source ROOT (root-config on PATH)
-export RPC_GAS_FILE=$PWD/solvers/gas/c2h2f4_95-5_ic4h10_4-2_sf6_0-3.gas
+export RPC_GAS_FILE=$PWD/solvers/gas/c2h2f4_95-5_ic4h10_4-2_sf6_0-3.gas   # used by step 1; run.sh sets these itself
 export RPC_ION_FILE=$PWD/solvers/gas/IonMobility_C8Hn+_iC4H10.txt
 # the analysis reads the solver outputs through data/ (see "Data layout" below)
 mkdir -p data && ln -sfn ../solvers data/study && ln -sfn ../solvers/drift_elmer data/elmer_conv
@@ -92,14 +104,21 @@ cd solvers && ./run.sh setup && cd ..                       # checks tools, buil
 cd solvers/drift_elmer
 for s in step1 step2; do cmake -S $s -B $s/build -DCMAKE_PREFIX_PATH=$GARFIELD_INSTALL && cmake --build $s/build; done
 cp step1/build/step1_drift_elmer step2/build/step2_weighting_elmer .
-PARAM=hGas ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.15 0.10 0.075 0.05    # also hGlass, hPick, hCentral, hEdge, pad
+# one element size at a time, the others at their base values (values used in the study)
+PARAM=hGas     ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.10 0.07 0.05
+PARAM=hGlass   ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.30 0.25 0.15 0.10 0.05
+PARAM=hPick    ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.30 0.25 0.20 0.15
+PARAM=hCentral ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.15 0.10 0.05
+PARAM=pad      ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 8 16 24
+PARAM=hEdge    ./elmer_convergence.sh RPCGrid.hh RPCGeom.hh 0.15 0.10 0.05 0.035 0.025   # strip edges, weighting field only
 cd ../..
 ```
 
+Each value gets its own folder `conv_elmer/<PARAM>_<value>/`; a scan replaces the folders of the values it repeats.
 The drift map used for all signals is `solvers/drift_elmer/conv_elmer/hGas_0.05/Elmer_hGas0.05_drift_field_XYZ.dat`.
-The script prints the `convergence_study.py` command that summarises each scan.
+After each scan the script prints the `convergence_study.py` command that summarises it.
 
-### Step 2 – Elmer weighting fields  *(1.5–20 min per strip)*
+### Step 2 – Elmer weighting fields  *(production mesh 9–24 min per strip; ladder 1–32 min per strip)*
 
 ```bash
 cd solvers
@@ -128,7 +147,7 @@ cd ..
 cd solvers && ./run.sh paraplate run V01 V02 V04 V06 V07 V08 && cd ..
 ```
 
-### Step 5 – signal simulation with paired seeds  *(≈ 12 h with 10 parallel jobs)*
+### Step 5 – signal simulation with paired seeds  *(16 200 events, about 20 s and 0.5 GB each)*
 
 Every solver sees the same events: the seed depends only on the event number and the track position, and all
 solvers use the Elmer drift field.
@@ -152,7 +171,8 @@ cd solvers && python3 analysis_v3/aggregate_v3.py && cd ..          # -> solvers
 
 ### Step 7 – analysis  *(≈ 15 min; the 2D gap model takes most of it)*
 
-Run in this order; each script writes its results (`*.json`) next to itself.
+Run in this order; each script writes its results (`*.json`) next to itself, and later scripts read them.
+With the data from `get_data.sh` no environment variables are needed; otherwise set `RPC_DATA` (see "Data layout").
 
 ```bash
 # convergence and field comparisons
@@ -166,7 +186,7 @@ python3 analysis/gapmodel/gapfit.py                  # potential across the gap 
 cd analysis/signals
 python3 an_charge.py         # paired charge differences
 python3 an_cluster.py        # cluster size
-python3 an_mapsig2.py        # field maps predict the charge (avalanche-weighted field)
+python3 an_mapsig2.py        # field maps predict the charge: prints slope, r and rms per field measure
 python3 an_mapsig_both.py    # the same for both field measures (for the figures)
 python3 an_pos.py            # position response and resolution
 python3 an_eta.py            # eta (charge-sharing) curves

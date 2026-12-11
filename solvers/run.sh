@@ -60,7 +60,7 @@ cmd_setup() {
       && echo "OK: $s builds" || { echo "FAILED: $s, see $T/build.log"; exit 1; }
   done
   rm -rf "$T"
-  echo "Setup OK. Next: ./run.sh nebem complete   (hand-copied neBEM cases)   or   ./run.sh nebem run V01"
+  echo "Setup OK. Next: step 1 of README.md"
 }
 
 run_solver() {   # run_solver <elmer|nebem|paraplate> <prod|refine> [IDs]
@@ -85,7 +85,7 @@ cmd_import() {   # cmd_import <method> <dir> [IDs]
     while read -r id n w g he; do
       local s="$src/case_$id"; [[ -d $s ]] || s="$src/$id"; [[ -d $s ]] || continue
       mkdir -p "cases/elmer/case_$id"
-      [[ -f cases/elmer/case_$id/mesh_settings.txt ]] || echo "Elmer prod (imported from $s): HGAS_W=0.10 HGLASS=0.10 HPICK=0.30 HCENTRAL=0.05 HEDGE=$he HEND=0 PAD=8 ORDER=2 (rpc_strip_study_kit production env)" > "cases/elmer/case_$id/mesh_settings.txt"
+      [[ -f cases/elmer/case_$id/mesh_settings.txt ]] || echo "Elmer prod (imported from $s): HGAS_W=0.10 HGLASS=0.10 HPICK=0.30 HCENTRAL=0.05 HEDGE=$he HEND=0 PAD=8 ORDER=2" > "cases/elmer/case_$id/mesh_settings.txt"
     done < <(cases_list "$@")
   fi
   cmd_complete "$m" --source "$src" "$@"
