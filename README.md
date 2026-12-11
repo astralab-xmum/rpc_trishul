@@ -236,7 +236,7 @@ then run steps 7–8.
 
 Please cite the archived versions of the code and the data (see `CITATION.cff`; GitHub shows a "Cite this repository" button).
 
-* Code: DOI *to be added*
+* Code: DOI [10.5281/zenodo.25090018](https://doi.org/10.5281/zenodo.25090018)
 * Data: DOI [10.5281/zenodo.25080421](https://doi.org/10.5281/zenodo.25080421)
 
 Code: MIT licence. Data: CC BY 4.0.
